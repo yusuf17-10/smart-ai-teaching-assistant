@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart AI Teaching Assistant - Home</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="card">
+        <div class="topbar">
+          <div class="title-group">
+            <div class="title">Smart AI Teaching Assistant</div>
+            <div class="subtitle">Plan lessons, design activities, and explain concepts with AI.</div>
+          </div>
+          <div class="topbar-right">
+            <span class="badge">Teacher workspace</span>
+            <button id="logoutBtn" class="btn btn-secondary">Log out</button>
+          </div>
+        </div>
+
+        <div class="layout">
+          <div class="form-section">
+            <div class="section-title">
+              Quick actions
+              <span>Choose what you want help with</span>
+            </div>
+            <div class="nav-grid">
+              <div class="nav-card">
+                <div>
+                  <div class="nav-title">Generate Teaching Plan</div>
+                  <p class="nav-text">Create a clear, time-boxed lesson structure for your class.</p>
+                </div>
+                <button class="btn" onclick="window.location.href='plan.html'">
+                  Open teaching planner
+                </button>
+              </div>
+              <div class="nav-card">
+                <div>
+                  <div class="nav-title">Suggest Activity</div>
+                  <p class="nav-text">Get a ready-to-run activity tailored to your topic and time.</p>
+                </div>
+                <button class="btn" onclick="window.location.href='activity.html'">
+                  Open activity lab
+                </button>
+              </div>
+              <div class="nav-card">
+                <div>
+                  <div class="nav-title">Explain Simply</div>
+                  <p class="nav-text">Turn tricky ideas into student-friendly explanations and stories.</p>
+                </div>
+                <button class="btn" onclick="window.location.href='explain.html'">
+                  Open explainer
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="output-section">
+            <div class="section-title">
+              Recent AI history
+              <span>Most recent items first</span>
+            </div>
+            <div id="history" class="history-list">
+              <p class="muted">Loading history...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        Auth.requireAuth();
+        Auth.attachLogout();
+
+        const historyEl = document.getElementById('history');
+
+        const renderHistory = (items) => {
+          if (!items || !items.length) {
+            historyEl.innerHTML = '<p class="muted">No history yet. Try running one of the tools.</p>';
+            return;
+          }
+
+          const typeLabel = (t) => {
+            if (t === 'plan') return 'PLAN';
+            if (t === 'activity') return 'ACTIVITY';
+            return 'EXPLAIN';
+          };
+
+          const html = items.slice(0, 8).map((item) => {
+            const created = new Date(item.createdAt).toLocaleString();
+            const input = item.input || {};
+            const summary =
+              item.type === 'plan'
+                ? `${input.subject || ''} · Grade ${input.grade || ''} · ${input.topic || ''}`
+                : item.type === 'activity'
+                ? `${input.subject || ''} · Grade ${input.grade || ''} · ${input.topic || ''}`
+                : input.topic || '';
+            return `
+              <div class="history-item">
+                <div class="history-meta">
+                  <span class="history-type">${typeLabel(item.type)}</span>
+                  <span>${created}</span>
+                </div>
+                <div class="history-body">${summary}</div>
+              </div>
+            `;
+          }).join('');
+
+          historyEl.innerHTML = html;
+        };
+
+        try {
+          const res = await Auth.authorizedFetch(`${Auth.API_BASE}/history`);
+          const data = await res.json();
+          renderHistory(data.history || []);
+        } catch {
+          historyEl.innerHTML = '<p class="muted">Unable to load history.</p>';
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart AI Teaching Assistant - Activity</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="card">
+        <div class="topbar">
+          <div class="title-group">
+            <div class="title">Activity Designer</div>
+            <div class="subtitle">Get a classroom-ready activity tailored to your lesson.</div>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-secondary" onclick="window.location.href='home.html'">
+              Back to home
+            </button>
+            <button id="logoutBtn" class="btn btn-secondary">Log out</button>
+          </div>
+        </div>
+
+        <div class="layout">
+          <div class="form-section">
+            <div class="section-title">
+              Activity inputs
+              <span>Share the context for your class</span>
+            </div>
+            <form id="activityForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="subject">Subject</label>
+                  <input type="text" id="subject" name="subject" placeholder="e.g. Science" required />
+                </div>
+                <div class="field">
+                  <label for="grade">Grade / Level</label>
+                  <input type="text" id="grade" name="grade" placeholder="e.g. Grade 8" required />
+                </div>
+                <div class="field">
+                  <label for="topic">Topic</label>
+                  <input type="text" id="topic" name="topic" placeholder="e.g. Photosynthesis" required />
+                </div>
+                <div class="field">
+                  <label for="time">Available time (minutes)</label>
+                  <input type="number" id="time" name="time" min="10" max="120" value="30" required />
+                </div>
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn" id="activitySubmit">
+                  Suggest Activity
+                </button>
+                <span class="muted">You’ll get steps and guidance you can tweak.</span>
+              </div>
+              <div id="activityError" class="error"></div>
+            </form>
+
+            <div class="history-list" id="history"></div>
+          </div>
+
+          <div class="output-section">
+            <div class="section-title">
+              Activity output
+              <span>An AI-crafted activity outline</span>
+            </div>
+            <div class="output-content" id="activityOutput">
+              <p class="muted">Fill in the form and generate an activity to see results here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/activity.js"></script>
+  </body>
+</html>

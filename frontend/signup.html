@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart AI Teaching Assistant - Sign Up</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page auth-layout">
+      <div class="card auth-card">
+        <div class="header">
+          <div class="title-group">
+            <div class="title">Smart AI Teaching Assistant</div>
+            <div class="subtitle">Create your free teacher account</div>
+          </div>
+        </div>
+
+        <form id="signupForm" class="form-section" style="border:none; padding:0; background:none;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" minlength="6" required />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn" id="signupSubmit">Create account</button>
+            <span class="muted">Takes less than a minute.</span>
+          </div>
+          <div id="signupError" class="error"></div>
+          <div id="signupSuccess" class="success"></div>
+        </form>
+
+        <div class="auth-footer">
+          Already have an account?
+          <a href="login.html">Sign in instead</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        Auth.redirectIfAuthenticated();
+
+        const form = document.getElementById('signupForm');
+        const errorEl = document.getElementById('signupError');
+        const successEl = document.getElementById('signupSuccess');
+        const submitBtn = document.getElementById('signupSubmit');
+
+        const setLoading = (loading) => {
+          submitBtn.disabled = loading;
+          submitBtn.innerHTML = loading
+            ? '<span class="spinner"></span> Creating...'
+            : 'Create account';
+        };
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errorEl.textContent = '';
+          successEl.textContent = '';
+          setLoading(true);
+          try {
+            const body = {
+              name: form.name.value.trim(),
+              email: form.email.value.trim(),
+              password: form.password.value.trim(),
+            };
+
+            const res = await fetch(`${Auth.API_BASE}/auth/register`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.message || 'Registration failed');
+            }
+            Auth.saveToken(data.token);
+            successEl.textContent = 'Account created. Redirecting...';
+            setTimeout(() => {
+              window.location.href = 'home.html';
+            }, 700);
+          } catch (err) {
+            errorEl.textContent = err.message;
+          } finally {
+            setLoading(false);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

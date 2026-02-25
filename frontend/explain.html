@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart AI Teaching Assistant - Explain Simply</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="card">
+        <div class="topbar">
+          <div class="title-group">
+            <div class="title">Explain Simply</div>
+            <div class="subtitle">Turn tricky topics into student-friendly explanations, examples, and stories.</div>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-secondary" onclick="window.location.href='home.html'">
+              Back to home
+            </button>
+            <button id="logoutBtn" class="btn btn-secondary">Log out</button>
+          </div>
+        </div>
+
+        <div class="layout">
+          <div class="form-section">
+            <div class="section-title">
+              Topic to explain
+              <span>Describe what you want the assistant to simplify</span>
+            </div>
+            <form id="explainForm">
+              <div class="field">
+                <label for="topic">Concept or topic</label>
+                <textarea
+                  id="topic"
+                  name="topic"
+                  placeholder="e.g. How does photosynthesis work?"
+                  required
+                ></textarea>
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn" id="explainSubmit">
+                  Explain Simply
+                </button>
+                <span class="muted">You’ll get a clear explanation, example, and short story.</span>
+              </div>
+              <div id="explainError" class="error"></div>
+            </form>
+
+            <div class="history-list" id="history"></div>
+          </div>
+
+          <div class="output-section">
+            <div class="section-title">
+              Explanation output
+              <span>Ready to share with students</span>
+            </div>
+            <div class="output-content" id="explainOutput">
+              <p class="muted">Enter a topic and generate an explanation to see results here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/explain.js"></script>
+  </body>
+</html>

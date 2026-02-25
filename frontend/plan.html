@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart AI Teaching Assistant - Teaching Plan</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="card">
+        <div class="topbar">
+          <div class="title-group">
+            <div class="title">Teaching Plan Generator</div>
+            <div class="subtitle">Turn your topic into a time-boxed, classroom-ready plan.</div>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-secondary" onclick="window.location.href='home.html'">
+              Back to home
+            </button>
+            <button id="logoutBtn" class="btn btn-secondary">Log out</button>
+          </div>
+        </div>
+
+        <div class="layout">
+          <div class="form-section">
+            <div class="section-title">
+              Plan inputs
+              <span>Tell the assistant about your class</span>
+            </div>
+            <form id="planForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="subject">Subject</label>
+                  <input type="text" id="subject" name="subject" placeholder="e.g. Mathematics" required />
+                </div>
+                <div class="field">
+                  <label for="grade">Grade / Level</label>
+                  <input type="text" id="grade" name="grade" placeholder="e.g. Grade 6" required />
+                </div>
+                <div class="field">
+                  <label for="topic">Topic</label>
+                  <input type="text" id="topic" name="topic" placeholder="e.g. Fractions and Decimals" required />
+                </div>
+                <div class="field">
+                  <label for="duration">Total time (minutes)</label>
+                  <input type="number" id="duration" name="duration" min="10" max="180" value="45" required />
+                </div>
+              </div>
+              <div class="actions">
+                <button type="submit" class="btn" id="planSubmit">
+                  Generate Plan
+                </button>
+                <span class="muted">The assistant returns a structured plan you can adapt.</span>
+              </div>
+              <div id="planError" class="error"></div>
+            </form>
+
+            <div class="history-list" id="history"></div>
+          </div>
+
+          <div class="output-section">
+            <div class="section-title">
+              Plan output
+              <span>Your AI-generated lesson structure</span>
+            </div>
+            <div class="output-content" id="planOutput">
+              <p class="muted">Fill in the form and generate a plan to see results here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/plan.js"></script>
+  </body>
+</html>

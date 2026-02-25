@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart AI Teaching Assistant - Login</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="page auth-layout">
+      <div class="card auth-card">
+        <div class="header">
+          <div class="title-group">
+            <div class="title">Smart AI Teaching Assistant</div>
+            <div class="subtitle">Sign in to your teaching workspace</div>
+          </div>
+        </div>
+
+        <form id="loginForm" class="form-section" style="border:none; padding:0; background:none;">
+          <div class="form-grid">
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" minlength="6" required />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn" id="loginSubmit">Log in</button>
+            <span class="muted">Use the same account across all tools.</span>
+          </div>
+          <div id="loginError" class="error"></div>
+        </form>
+
+        <div class="auth-footer">
+          New here?
+          <a href="signup.html">Create a free teacher account</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        Auth.redirectIfAuthenticated();
+
+        const form = document.getElementById('loginForm');
+        const errorEl = document.getElementById('loginError');
+        const submitBtn = document.getElementById('loginSubmit');
+
+        const setLoading = (loading) => {
+          submitBtn.disabled = loading;
+          submitBtn.innerHTML = loading
+            ? '<span class="spinner"></span> Logging in...'
+            : 'Log in';
+        };
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errorEl.textContent = '';
+          setLoading(true);
+          try {
+            const body = {
+              email: form.email.value.trim(),
+              password: form.password.value.trim(),
+            };
+
+            const res = await fetch(`${Auth.API_BASE}/auth/login`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+              throw new Error(data.message || 'Login failed');
+            }
+            Auth.saveToken(data.token);
+            window.location.href = 'home.html';
+          } catch (err) {
+            errorEl.textContent = err.message;
+          } finally {
+            setLoading(false);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
